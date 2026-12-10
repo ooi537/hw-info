@@ -1,0 +1,13 @@
+## .NET / MSBuild
+bin/
+obj/
+publish/
+
+## Visual Studio
+.vs/
+*.user
+*.suo
+
+## 运行日志与本地配置
+HwInfo_error.log
+client_settings.json

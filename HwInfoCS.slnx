@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HwInfoCS.Client/HwInfoCS.Client.csproj" />
+    <Project Path="src/HwInfoCS.Server/HwInfoCS.Server.csproj" />
+    <Project Path="src/HwInfoCS.Shared/HwInfoCS.Shared.csproj" />
+    <Project Path="src/HwInfoCS.Test/HwInfoCS.Test.csproj" />
+  </Folder>
+</Solution>

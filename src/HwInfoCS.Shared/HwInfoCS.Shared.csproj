@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>HwInfoCS.Shared</AssemblyName>
+    <RootNamespace>HwInfoCS.Shared</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WMI 采集（Win32_* 查询）。不依赖任何 UI 框架，WPF / WinUI 3 均可引用。 -->
+    <PackageReference Include="System.Management" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>
