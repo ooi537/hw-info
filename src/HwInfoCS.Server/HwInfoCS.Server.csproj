@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <!-- Microsoft.Windows.SDK.NET.Ref 版本，需 >= 10.0.26100.38（Windows App SDK 2.7 的要求） -->
+    <WindowsSdkPackageVersion>10.0.26100.57</WindowsSdkPackageVersion>
+    <RootNamespace>HwInfoCS.Server</RootNamespace>
+    <AssemblyName>HwInfoServer</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- WinUI 3 -->
+    <UseWinUI>true</UseWinUI>
+    <!-- 非打包（unpackaged）应用：直接生成 exe，不需要 MSIX 打包 -->
+    <WindowsPackageType>None</WindowsPackageType>
+    <!-- 自带 Windows App SDK 运行时，目标机器无需另装 -->
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HwInfoCS.Shared\HwInfoCS.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 两个应用共用的窗口初始化代码 -->
+    <Compile Include="..\Common\WindowHelper.cs" Link="WindowHelper.cs" />
+    <!-- 窗口图标（来自原项目 HW_info\rwl.ico）；文件不存在时跳过，窗口使用系统默认图标 -->
+    <Content Include="..\..\assets\rwl.ico" Condition="Exists('..\..\assets\rwl.ico')" Link="Assets\rwl.ico" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
